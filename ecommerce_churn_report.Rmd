@@ -15,13 +15,13 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.width =
 
 ## Executive Summary
 
-This analysis examines customer churn patterns in a Brazilian e-commerce company using 99,441 orders from 96,096 unique customers (2016-2018). Key findings reveal a **70.7% churn rate**, with the vast majority of customers (96.9%) making only a single purchase. Using RFM (Recency, Frequency, Monetary) analysis and predictive modeling, we identify high-value customer segments and provide actionable retention strategies.
+This analysis examines customer churn patterns in a Brazilian e-commerce company using data on 99,441 orders from 96,096 unique customers (2016-2018), of whom the 93,358 with a delivered order are analyzed. Key findings reveal a **70.7% churn rate**, with the vast majority of customers (97.0%) making only a single delivered purchase. Using RFM (Recency, Frequency, Monetary) analysis and predictive modeling, we describe customer segments and propose retention strategies; the churn model performs about the same as predicting that everyone churns.
 
 **Key Business Metrics:**
 - **Churn Rate**: 70.7% (customers inactive 180+ days)
-- **One-time Buyers**: 96.9% of customer base
-- **Average Order Value**: R$160.99
-- **Customer Lifetime Value**: Champions spend 3x more than Lost customers
+- **One-time Buyers**: 97.0% of the customers analyzed
+- **Average Order Value**: R$159.86 (delivered orders)
+- **Average Total Spend**: Champions spend about 7x more than Lost customers (R$334 vs R$48 per customer)
 
 ## Introduction
 
@@ -40,7 +40,7 @@ Customer churn represents a critical challenge for e-commerce businesses. Acquir
 The dataset contains real anonymized data from a Brazilian marketplace connecting small businesses to customers. It includes:
 
 - **99,441 orders** placed between September 2016 and October 2018
-- **96,096 unique customers**
+- **96,096 unique customers**, of whom 93,358 have a delivered order and are analyzed here
 - Order details, payment information, customer location, and timestamps
 - Multiple CSV files joined to create comprehensive customer profiles
 
@@ -120,7 +120,7 @@ customer_summary <- customer_summary %>%
 2. Calculated customer-level aggregations
 3. Defined churn threshold: 180+ days of inactivity
 4. Created RFM scores and customer segments
-5. Final dataset: 93,358 customers with complete data
+5. Final dataset: 93,358 customers (one has no payment record and is left out of the model)
 
 ## Analysis & Insights
 
@@ -144,10 +144,10 @@ ggplot(customer_summary, aes(x = factor(is_churned), fill = factor(is_churned)))
   scale_x_discrete(labels = c("Active", "Churned"))
 ```
 
-**Key Insight**: The company faces a severe retention crisis with 70.7% churn rate. Only 27,395 customers (29.3%) remain active. This indicates fundamental issues with customer engagement and repeat purchase incentives. The high churn rate directly impacts customer lifetime value and marketing ROI, as most acquisition spending fails to generate long-term relationships.
+**Key Insight**: The churn rate is 70.7%, and 27,395 customers (29.3%) remain active. Churn here means no purchase in the 180 days before 17 October 2018.
 
 ### 2. Recency vs Customer Value
-```{r plot2, fig.cap="Figure 2: Relationship between purchase recency and customer spending reveals clear churn threshold"}
+```{r plot2, fig.cap="Figure 2: Purchase recency against customer spending, with the 180-day churn definition marked"}
 ggplot(customer_summary, aes(x = recency_days, y = total_spent, color = factor(is_churned))) +
   geom_point(alpha = 0.4, size = 2) +
   scale_color_manual(values = c("0" = "#2ecc71", "1" = "#e74c3c"),
@@ -165,7 +165,7 @@ ggplot(customer_summary, aes(x = recency_days, y = total_spent, color = factor(i
   geom_vline(xintercept = 180, linetype = "dashed", color = "black", linewidth = 0.8)
 ```
 
-**Key Insight**: The scatter plot reveals a clear separation at the 180-day threshold. Active customers (green) cluster on the left with recent purchases, while churned customers (red) extend rightward, some inactive for over 700 days. Notably, customer spending shows wide variation regardless of recency, suggesting that even high-value customers churn. The vertical dashed line at 180 days represents our churn definition and shows a natural breakpoint in the data.
+**Key Insight**: The colors separate at 180 days because that is how churn is defined. Active customers (green) are on the left with recent purchases, while churned customers (red) extend rightward, some inactive for over 700 days. Customer spending varies widely on both sides of the line, so high-value customers also churn. The vertical dashed line at 180 days represents our churn definition.
 
 ### 3. Customer Segmentation
 ```{r plot3, fig.cap="Figure 3: RFM segmentation reveals five distinct customer groups with varying retention rates"}
@@ -199,10 +199,10 @@ ggplot(segment_summary, aes(x = segment, y = count, fill = segment)) +
   )
 ```
 
-**Key Insight**: Customer segmentation using RFM scoring reveals five distinct groups. The majority (47,882 customers, 82.4% churn) fall into the "Lost" category - one-time buyers who never returned. "At Risk" customers (28,726 with 72.7% churn) show early warning signs. Only 3,264 "Champions" exist with just 19.7% churn, representing the most engaged segment. The dramatic size difference between segments highlights the company's struggle to move customers up the value ladder from one-time buyers to loyal advocates.
+**Key Insight**: Customer segmentation using RFM scoring gives five groups. "Potential Loyalists" are the largest (38,408 customers, 80.1% churn), followed by "Loyal Customers" (31,473, 56.7% churn) and "At Risk" (12,298, 97.4% churn). There are 8,011 "Champions" with the lowest churn (27.5%), and "Lost" is the smallest group (3,168, 100% churn).
 
 ### 4. Customer Value by Segment
-```{r plot4, fig.cap="Figure 4: Champions and Loyal Customers generate significantly higher lifetime value"}
+```{r plot4, fig.cap="Figure 4: Champions and Loyal Customers have the highest average total spend"}
 ggplot(segment_summary, aes(x = segment, y = avg_spent, fill = segment)) +
   geom_col() +
   geom_text(aes(label = paste0("R$", round(avg_spent, 2))), 
@@ -224,7 +224,9 @@ ggplot(segment_summary, aes(x = segment, y = avg_spent, fill = segment)) +
   )
 ```
 
-**Key Insight**: The financial impact of customer segments is striking. Champions average R$401.65 in lifetime spending - nearly 3x the Lost segment's R$139.56. Loyal Customers (R$381.96) and Potential Loyalists (R$220.24) also significantly outperform lower segments. This demonstrates that small improvements in moving customers between segments yield substantial revenue gains. For example, converting just 10% of "At Risk" customers to "Loyal" would generate R$(381.96 - 166.37) × 2,873 = R$619,000+ in additional revenue.
+**Key Insight**: Champions average R$334 in total spend per customer (payments across delivered orders), about 7x the Lost segment's R$48. Loyal Customers (R$215) and Potential Loyalists (R$130) come next, and "At Risk" customers average R$69.
+
+**Illustrative scenario (not a measured result):** if 10% of At Risk customers (about 1,230) moved up to Loyal-level spend (R$215 vs R$69 average), that is roughly R$180K in revenue. It assumes a 10% conversion rate and Loyal-level spend after conversion: 1,230 × (215 − 69) = R$179,580.
 
 ### 5. Predictive Model Performance
 ```{r model-training}
@@ -270,9 +272,9 @@ kable(coef_table, digits = 4, caption = "Table 1: Logistic Regression Coefficien
 ```
 
 **Model Interpretation:**
-- **total_orders**: Positive coefficient indicates more orders predict churn (counterintuitive due to dataset structure)
-- **customer_lifetime_days**: Strongly negative and significant - longer customer relationships reduce churn probability
-- The model achieves 70.78% accuracy, effectively identifying high-risk customers for targeted intervention
+- **total_orders**: Positive coefficient - with the other features held fixed, more orders go with a higher churn probability (counterintuitive)
+- **customer_lifetime_days**: Negative and statistically significant - a longer span between first and last purchase goes with a lower churn probability; the span ends on the last purchase date, which churn is also measured from
+- The model's accuracy is 70.78% vs 70.7% for predicting everyone churns, so it adds almost nothing over that baseline and is not yet useful for targeting customers. Recency, which defines churn, is not one of its features
 
 ## Business Recommendations
 
@@ -281,15 +283,14 @@ Based on this analysis, we recommend a three-pronged retention strategy:
 ### 1. Immediate Interventions (30-day timeline)
 
 **Re-engagement Campaign for "At Risk" Segment**
-- Target: 28,726 customers with 120-180 days inactivity
+- Target: 12,298 customers in the At Risk segment (97.4% have not purchased in 180+ days)
 - Action: Personalized email with 15% discount + free shipping
-- Expected Impact: 10% reactivation = 2,873 customers × R$166 avg = R$476,000 revenue
-- Investment: R$50,000 (email costs + discounts) = 9.5x ROI
+- Illustrative scenario (not a measured result): if 10% (about 1,230) moved up to Loyal-level spend (R$215 vs R$69 average), that is roughly R$180K in revenue
 
-**Win-back Campaign for Recent "Lost" Customers**
-- Target: Lost customers inactive 180-270 days (highest recovery probability)
+**Win-back Campaign for "Lost" Customers**
+- Target: the 3,168 Lost customers, all inactive for at least 317 days
 - Action: Survey to understand churn reasons + incentive for return
-- Expected Impact: 5% recovery rate
+- Goal: 5% recovery rate (a target, not a forecast)
 
 ### 2. Medium-term Programs (3-6 months)
 
@@ -297,7 +298,7 @@ Based on this analysis, we recommend a three-pronged retention strategy:
 - Reward points for purchases, reviews, referrals
 - Tiered benefits: Bronze (1 purchase) → Silver (3 purchases) → Gold (5+ purchases)
 - Goal: Move 20% of one-time buyers to repeat customers
-- Focus on Potential Loyalists segment (13,486 customers)
+- Focus on Potential Loyalists segment (38,408 customers)
 
 **Post-purchase Engagement Sequence**
 - Day 3: Product tips and usage guide
@@ -313,7 +314,7 @@ Based on this analysis, we recommend a three-pronged retention strategy:
 - Enhanced customer service with proactive issue resolution
 
 **Predictive Churn Prevention**
-- Deploy machine learning model to score customers monthly
+- Improve the churn model, which currently matches the baseline, before using it to score customers monthly
 - Automatic triggered campaigns when churn risk exceeds threshold
 - A/B test interventions and continuously optimize
 
@@ -324,27 +325,25 @@ Based on this analysis, we recommend a three-pronged retention strategy:
 - At Risk: Win-back offers, satisfaction surveys
 - Lost: Periodic re-engagement, new product launches
 
-### Expected Business Impact
+### Targets (Not Forecasts)
 
-Implementing these recommendations could yield:
-- **Churn reduction**: 70.7% → 55% (15.7pp improvement)
-- **Repeat purchase rate**: 3.1% → 12% (4x improvement)
-- **Annual revenue increase**: R$8-12 million (based on customer base size)
-- **Customer Lifetime Value**: +40% through increased repeat purchases
+These are goals for the recommendations; the analysis does not estimate their effect:
+- **Churn rate**: baseline 70.7%, target 55%
+- **Repeat purchase rate**: baseline 3.0%, target 12%
 
 ## Conclusion
 
-This analysis reveals a critical retention crisis: the company operates primarily as a one-time transaction platform rather than building lasting customer relationships. With 70.7% churn and 96.9% one-time buyers, the current model is unsustainable and leaves significant revenue on the table.
+This analysis shows a retention gap: with 70.7% churn and 97.0% one-time buyers, most customers have placed a single delivered order.
 
-However, the data also shows clear opportunities. The 3,264 Champions prove that customer loyalty is achievable, and these customers generate 3x the revenue of one-time buyers. By implementing targeted retention strategies - starting with the 28,726 "At Risk" customers - the company can dramatically improve unit economics and long-term profitability.
+The segments give a starting point. The 8,011 Champions average R$334 in total spend, about 7x the R$48 of Lost customers, and the 12,298 "At Risk" customers are a proposed first target for retention work.
 
 **Key Takeaways:**
-1. Customer acquisition without retention is a losing strategy
-2. RFM segmentation enables precise, high-ROI interventions
-3. Small improvements in repeat purchase rates yield exponential value gains
-4. Predictive modeling can identify at-risk customers before they churn
+1. Most customers (97.0%) have placed only one delivered order
+2. RFM segmentation gives groups that can be approached differently
+3. The revenue effect of any intervention is untested; the figure given here is a scenario
+4. The current churn model performs about the same as predicting that everyone churns
 
-The path forward requires shifting focus from acquisition volume to customer lifetime value, investing in post-purchase experience, and building systematic retention programs. Companies that master retention economics in e-commerce achieve 2-3x higher valuations than those dependent on continuous acquisition spending.
+A next step is to test retention ideas, such as post-purchase engagement, and measure their effect before estimating revenue.
 
 ## Technical Appendix
 
@@ -352,12 +351,10 @@ The path forward requires shifting focus from acquisition volume to customer lif
 
 **Churn Definition**: Customers with no purchases in the last 180 days (6 months). This threshold was selected based on:
 - Business context (e-commerce purchase cycles)
-- Data distribution (natural breakpoint observed)
-- Industry benchmarks for similar categories
 
 **RFM Scoring**: Quintile-based scoring (1-5) for each dimension, summed to create composite score (3-15). Segments defined by score ranges to create actionable groups.
 
-**Model Selection**: Logistic regression chosen for interpretability and business explainability. More complex models (Random Forest, XGBoost) tested but provided marginal accuracy gains while sacrificing interpretability.
+**Model Selection**: Logistic regression chosen for interpretability and business explainability.
 
 ### Data Limitations
 
@@ -388,4 +385,4 @@ The path forward requires shifting focus from acquisition volume to customer lif
 
 ---
 
-*Analysis completed on `r Sys.Date()` using R version `r R.version.string`*
+*Analysis completed on `r Sys.Date()` using `r R.version.string`*

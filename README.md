@@ -3,9 +3,9 @@
 <div align="center">
 
 ![Churn Analysis](https://img.shields.io/badge/Churn_Rate-70.7%25-red)
-![Customer Base](https://img.shields.io/badge/Customers-96,096-blue)
+![Customer Base](https://img.shields.io/badge/Customers-93,358-blue)
 ![Orders Analyzed](https://img.shields.io/badge/Orders-99,441-green)
-![Model Accuracy](https://img.shields.io/badge/Model_Accuracy-70.78%25-orange)
+![Model Accuracy](https://img.shields.io/badge/Model_Accuracy-70.78%25_vs_70.7%25_baseline-lightgrey)
 
 *Transforming customer data into actionable retention strategies using advanced analytics*
 
@@ -15,24 +15,23 @@
 
 ## 📊 Project Highlights
 
-This project analyzes **2 years of e-commerce transaction data** from a Brazilian marketplace to uncover critical insights about customer behavior and churn patterns. Using **RFM segmentation** and **predictive modeling**, I developed data-driven strategies that could potentially increase revenue by **R$8-12 million annually**.
+This project analyzes **2 years of e-commerce transaction data** from a Brazilian marketplace to uncover critical insights about customer behavior and churn patterns. Using **RFM segmentation** and **predictive modeling**, I analyzed churn and drafted data-driven retention strategies.
 
-### 🎯 Key Business Impact
+### 🎯 Key Baseline Metrics
 
-| Metric | Current | Target | Impact |
-|--------|---------|--------|--------|
-| **Churn Rate** | 70.7% | 55% | ↓ 15.7pp improvement |
-| **Repeat Purchase Rate** | 3.1% | 12% | ↑ 4x improvement |
-| **Customer Lifetime Value** | Baseline | +40% | Significant revenue growth |
+| Metric | Current |
+|--------|---------|
+| **Churn Rate** | 70.7% (no purchase in 180+ days) |
+| **Repeat Purchase Rate** | 3.0% (2,801 of 93,358 customers) |
 
 ---
 
 ## 🔍 What Makes This Analysis Unique?
 
 ✅ **Real-world dataset**: 99,441 actual transactions from Brazilian e-commerce  
-✅ **Actionable insights**: Specific retention strategies with ROI calculations  
+✅ **Actionable insights**: Specific retention strategies with an illustrative revenue scenario  
 ✅ **Customer segmentation**: RFM analysis identifying 5 distinct customer groups  
-✅ **Predictive modeling**: Machine learning model to identify at-risk customers  
+✅ **Predictive modeling**: Logistic regression for churn, compared with a majority-class baseline  
 ✅ **Business recommendations**: 3-tier strategy (immediate, medium-term, long-term)
 
 ---
@@ -40,21 +39,26 @@ This project analyzes **2 years of e-commerce transaction data** from a Brazilia
 ## 💡 Key Findings
 
 ### The Retention Crisis
-- **70.7% churn rate** - Most customers never return after first purchase
-- **96.9% are one-time buyers** - Massive untapped retention opportunity
-- **Champions spend 3x more** than lost customers (R$401 vs R$139)
+- **70.7% churn rate** - 65,963 of 93,358 customers have not purchased in 180+ days
+- **97.0% are one-time buyers** - only 3.0% placed more than one delivered order
+- **Champions spend about 7x more** than lost customers (average total spend per customer: R$334 vs R$48)
 
 ### High-Impact Opportunities
-- **28,726 "At Risk" customers** identified for immediate re-engagement
-- **Potential R$619K+ revenue** from converting just 10% to loyal segment
-- **9.5x ROI** projected from targeted re-engagement campaigns
+- **12,298 "At Risk" customers** identified for immediate re-engagement
+- **Illustrative scenario (not a measured result):** if 10% of At Risk customers (about 1,230) moved up to Loyal-level spend (R$215 vs R$69 average), that is roughly R$180K in revenue. Assumes a 10% conversion rate and Loyal-level spend after conversion: 1,230 × (215 − 69) = R$179,580
+
+### Model Performance
+- Logistic regression **accuracy 70.78% vs 70.7% for predicting everyone churns**, so the model adds almost nothing over that baseline
+- Features: total orders, total spent, average order value and customer lifetime days. Recency, which defines churn, is not a feature
 
 ### Customer Segments Discovered
-1. 🏆 **Champions** (3,264) - 19.7% churn, R$401 avg spending
-2. 💎 **Loyal Customers** (4,500) - 38.4% churn, R$381 avg spending
-3. 🎯 **Potential Loyalists** (13,486) - 52.5% churn, R$220 avg spending
-4. ⚠️ **At Risk** (28,726) - 72.7% churn, R$166 avg spending
-5. ❌ **Lost** (47,882) - 82.4% churn, R$139 avg spending
+1. 🏆 **Champions** (8,011) - 27.5% churn, R$334 avg spending
+2. 💎 **Loyal Customers** (31,473) - 56.7% churn, R$215 avg spending
+3. 🎯 **Potential Loyalists** (38,408) - 80.1% churn, R$130 avg spending
+4. ⚠️ **At Risk** (12,298) - 97.4% churn, R$69 avg spending
+5. ❌ **Lost** (3,168) - 100% churn, R$48 avg spending
+
+*Avg spending is the average total payment per customer across their delivered orders.*
 
 ---
 
@@ -65,9 +69,9 @@ This project analyzes **2 years of e-commerce transaction data** from a Brazilia
 | **Data Analysis** | **Machine Learning** | **Business Strategy** |
 |:-----------------:|:-------------------:|:--------------------:|
 | R Programming | Logistic Regression | RFM Segmentation |
-| Data Cleaning | Predictive Modeling | Customer Lifetime Value |
-| Statistical Analysis | Feature Engineering | ROI Calculation |
-| Data Visualization | Model Evaluation | Retention Strategy |
+| Data Cleaning | Predictive Modeling | Retention Strategy |
+| Statistical Analysis | Feature Engineering | |
+| Data Visualization | Model Evaluation | |
 
 </div>
 
@@ -94,8 +98,8 @@ This project analyzes **2 years of e-commerce transaction data** from a Brazilia
 ## 🚀 Business Recommendations Delivered
 
 ### 1️⃣ Immediate Actions (30 days)
-- **Re-engagement campaign** targeting 28,726 at-risk customers
-- **Expected ROI**: 9.5x with R$476K projected revenue
+- **Re-engagement campaign** targeting 12,298 at-risk customers
+- **Illustrative scenario** (an assumption, not a forecast): if 10% of them (about 1,230) moved up to Loyal-level spend, that is roughly R$180K in revenue
 - **Win-back strategy** for recently churned customers
 
 ### 2️⃣ Medium-term Programs (3-6 months)
@@ -104,7 +108,7 @@ This project analyzes **2 years of e-commerce transaction data** from a Brazilia
 - Focus on converting one-time buyers to repeat customers
 
 ### 3️⃣ Long-term Strategy (6-12 months)
-- **Predictive churn prevention** with automated interventions
+- **Predictive churn prevention** with automated interventions, once the model beats the baseline
 - **Customer experience improvements** (delivery, quality)
 - **Segment-specific strategies** for each customer group
 
@@ -127,13 +131,12 @@ This project analyzes **2 years of e-commerce transaction data** from a Brazilia
 
 **Data Source**: Olist Brazilian E-Commerce Dataset (Kaggle)  
 **Time Period**: September 2016 - October 2018  
-**Sample Size**: 96,096 unique customers, 99,441 orders  
+**Sample Size**: 93,358 customers analyzed, those with a delivered order, out of 96,096 unique customers and 99,441 orders in the raw data  
 
 **Analysis Techniques**:
 - RFM (Recency, Frequency, Monetary) Segmentation
 - Logistic Regression for churn prediction
-- Customer Lifetime Value calculation
-- Cohort and behavior analysis
+- Average total spend per customer by segment
 
 **Tools**: R (4.5.1), tidyverse, ggplot2, caret
 
@@ -145,7 +148,7 @@ This analysis demonstrates my ability to:
 - ✅ Transform raw data into actionable business insights
 - ✅ Apply statistical modeling to solve real business problems
 - ✅ Communicate complex findings to non-technical stakeholders
-- ✅ Design data-driven strategies with measurable ROI
+- ✅ Design data-driven retention strategies
 - ✅ Work with large, messy real-world datasets
 
 ---
