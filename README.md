@@ -82,8 +82,8 @@ This project analyzes **2 years of e-commerce transaction data** from a Brazilia
 📦 ecommerce-churn-analysis
 ├── 📄 ecommerce_churn_report.Rmd          # Main analysis (R Markdown)
 ├── 📄 ecommerce_churn_report.html         # Interactive HTML report
-├── 📜 01_data_exploration.R               # Data cleaning & exploration
-├── 📜 02_visualizations.R                 # Visualization scripts
+├── 📜 01_data_exploration.R               # Loads packages, lists the data files
+├── 📜 02_visualizations.R                 # Empty file
 ├── 📊 customer_summary_rfm.csv            # RFM metrics dataset
 ├── 📊 customer_summary_with_segments.csv  # Segmented customers
 ├── 📈 plot1_churn_distribution.png        # Churn visualization
@@ -167,10 +167,18 @@ This project uses the Olist Brazilian E-Commerce Dataset, available publicly on 
 
 ---
 
+## ⚠️ Limitations
+
+- **Segment assignment is not stable**: one-order customers are spread across frequency scores 1-5 by row order. In one test shuffle of the rows, 46,724 of 93,358 customers moved to another segment, although segment counts stayed similar.
+- **Segment churn rates are partly circular**: the RFM score includes recency, which also defines churn, so Lost's 100% churn follows largely from the definitions.
+- **The model does not separate churners from active customers**: the logistic regression (four order-history features) reaches 70.78% accuracy vs 70.66% for always predicting "churned", with 99.7% sensitivity and 1.2% specificity.
+
+---
+
 <div align="center">
 
 **⭐ If you find this project interesting, please star this repository! ⭐**
 
-*Last Updated: November 2025*
+*Last Updated: November 2026*
 
 </div>

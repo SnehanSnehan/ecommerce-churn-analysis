@@ -1615,8 +1615,7 @@ customer)</p>
 <div id="business-problem" class="section level3">
 <h3>Business Problem</h3>
 <p>Customer churn represents a critical challenge for e-commerce
-businesses. Acquiring new customers costs 5-25x more than retaining
-existing ones. This analysis addresses three key questions:</p>
+businesses. This analysis addresses three key questions:</p>
 <ol style="list-style-type: decimal">
 <li><strong>What drives customer churn?</strong> Understanding factors
 that predict whether customers will return</li>
@@ -1984,9 +1983,8 @@ reminder (for consumables)</p>
 <div id="long-term-strategy-6-12-months" class="section level3">
 <h3>3. Long-term Strategy (6-12 months)</h3>
 <p><strong>Customer Experience Improvements</strong> - Reduce delivery
-times (major pain point in Brazilian e-commerce) - Improve product
-quality control and seller vetting - Enhanced customer service with
-proactive issue resolution</p>
+times - Improve product quality control and seller vetting - Enhanced
+customer service with proactive issue resolution</p>
 <p><strong>Predictive Churn Prevention</strong> - Improve the churn
 model, which currently matches the baseline, before using it to score
 customers monthly - Automatic triggered campaigns when churn risk
@@ -2021,6 +2019,16 @@ untested; the figure given here is a scenario 4. The current churn model
 performs about the same as predicting that everyone churns</p>
 <p>A next step is to test retention ideas, such as post-purchase
 engagement, and measure their effect before estimating revenue.</p>
+<p><strong>Limitations:</strong> Segment assignment is not stable:
+one-order customers are spread across frequency scores 1-5 by row order,
+and in one test shuffle of the rows 46,724 of 93,358 customers moved to
+another segment, although segment counts stayed similar. Segment churn
+rates are partly circular: the RFM score includes recency, which also
+defines churn, so Lost’s 100% churn follows largely from the
+definitions. The logistic regression (four order-history features) does
+not separate churners from active customers: accuracy is 70.78% vs
+70.66% for always predicting “churned”, with 99.7% sensitivity and 1.2%
+specificity.</p>
 </div>
 <div id="technical-appendix" class="section level2">
 <h2>Technical Appendix</h2>
@@ -2042,8 +2050,6 @@ interpretability and business explainability.</p>
 incomplete</li>
 <li>Missing demographic data (age, gender) limits personalization
 opportunities</li>
-<li>Product category analysis limited by inconsistent
-categorization</li>
 <li>External factors (economic conditions, competitor actions) not
 captured</li>
 </ul>

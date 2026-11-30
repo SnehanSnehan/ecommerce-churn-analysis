@@ -27,7 +27,7 @@ This analysis examines customer churn patterns in a Brazilian e-commerce company
 
 ### Business Problem
 
-Customer churn represents a critical challenge for e-commerce businesses. Acquiring new customers costs 5-25x more than retaining existing ones. This analysis addresses three key questions:
+Customer churn represents a critical challenge for e-commerce businesses. This analysis addresses three key questions:
 
 1. **What drives customer churn?** Understanding factors that predict whether customers will return
 2. **Who are our most valuable customers?** Segmenting customers by behavior and value
@@ -309,7 +309,7 @@ Based on this analysis, we recommend a three-pronged retention strategy:
 ### 3. Long-term Strategy (6-12 months)
 
 **Customer Experience Improvements**
-- Reduce delivery times (major pain point in Brazilian e-commerce)
+- Reduce delivery times
 - Improve product quality control and seller vetting
 - Enhanced customer service with proactive issue resolution
 
@@ -345,6 +345,8 @@ The segments give a starting point. The 8,011 Champions average R$334 in total s
 
 A next step is to test retention ideas, such as post-purchase engagement, and measure their effect before estimating revenue.
 
+**Limitations:** Segment assignment is not stable: one-order customers are spread across frequency scores 1-5 by row order, and in one test shuffle of the rows 46,724 of 93,358 customers moved to another segment, although segment counts stayed similar. Segment churn rates are partly circular: the RFM score includes recency, which also defines churn, so Lost's 100% churn follows largely from the definitions. The logistic regression (four order-history features) does not separate churners from active customers: accuracy is 70.78% vs 70.66% for always predicting "churned", with 99.7% sensitivity and 1.2% specificity.
+
 ## Technical Appendix
 
 ### Methodology Notes
@@ -360,7 +362,6 @@ A next step is to test retention ideas, such as post-purchase engagement, and me
 
 - Dataset covers only 2 years (2016-2018); seasonal patterns may be incomplete
 - Missing demographic data (age, gender) limits personalization opportunities
-- Product category analysis limited by inconsistent categorization
 - External factors (economic conditions, competitor actions) not captured
 
 ### Future Analysis Opportunities
